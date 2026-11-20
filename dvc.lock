@@ -1,0 +1,20 @@
+schema: '2.0'
+stages:
+  prepare:
+    cmd: python -c "import pandas as pd; from src.pipeline import nettoyer; df =
+      pd.read_csv('data/raw/clients.csv'); df_clean = nettoyer(df); 
+      df_clean.to_csv('data/interim/clients_propres_dvc.csv', index=False)"
+    deps:
+    - path: data/raw/clients.csv
+      hash: md5
+      md5: 8e3db263d3520f78ab1a842f56d8a64e
+      size: 361161
+    - path: src/pipeline.py
+      hash: md5
+      md5: 7fa53f07288918b7bb54ca57f2f56cb7
+      size: 514
+    outs:
+    - path: data/interim/clients_propres_dvc.csv
+      hash: md5
+      md5: 1bb1b77889ac70dc26a19114bea2df6a
+      size: 358213

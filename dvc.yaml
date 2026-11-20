@@ -1,0 +1,8 @@
+stages:
+  prepare:
+    cmd: python -c "import pandas as pd; from src.pipeline import nettoyer; df = pd.read_csv('data/raw/clients.csv'); df_clean = nettoyer(df); df_clean.to_csv('data/interim/clients_propres_dvc.csv', index=False)"
+    deps:
+      - data/raw/clients.csv
+      - src/pipeline.py
+    outs:
+      - data/interim/clients_propres_dvc.csv

@@ -4,3 +4,5 @@ __pycache__/
 mlruns/
 mlflow.db
 airflow/
+data/interim/
+data/processed/
