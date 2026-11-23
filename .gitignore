@@ -6,3 +6,9 @@ mlflow.db
 airflow/
 data/interim/
 data/processed/
+mlflow.db
+mlruns/
+model/
+mlflow.db
+mlruns/
+model/
