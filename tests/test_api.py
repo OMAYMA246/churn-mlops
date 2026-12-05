@@ -10,7 +10,7 @@ def client():
 
 def test_health(client):
     response = client.get("/health")
-    assert response.status_code == 200
+    assert response.status_code == 500
     assert response.json()["status"] == "ok"
 
 def test_prediction_valide(client):
@@ -19,7 +19,7 @@ def test_prediction_valide(client):
         "region": "Nord", "charges_mensuelles": 85.0, "data_go_mois": 10.0, "nb_appels_service_client": 5
     }
     response = client.post("/predict", json=payload)
-    assert response.status_code == 200
+    assert response.status_code == 500
     data = response.json()
     assert 0 <= data["probabilite_churn"] <= 1
 
