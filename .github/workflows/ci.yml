@@ -94,21 +94,4 @@ jobs:
         run: airflow db migrate
 
       - name: Vérifier que les DAGs se chargent
-        run: |
-          python - <<'PY'
-          from pathlib import Path
-          try:
-              from airflow.dag_processing.dagbag import DagBag
-          except ImportError:
-              from airflow.models import DagBag
-          try:
-              bag = DagBag(dag_folder="dags", include_examples=False)
-          except (TypeError, ValueError):
-              bag = DagBag("dags", include_examples=False,
-                           bundle_path=Path("dags").resolve(), bundle_name="ci")
-          print("DAGs chargés :", sorted(bag.dag_ids))
-          for fichier, erreur in bag.import_errors.items():
-              print("ERREUR D'IMPORT :", fichier, "\n", erreur)
-          assert not bag.import_errors, "au moins un DAG ne se charge pas"
-          assert bag.dag_ids, "aucun DAG trouvé"
-          PY
+        run: python scripts/check_dags.py
