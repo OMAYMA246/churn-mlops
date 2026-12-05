@@ -1,0 +1,12 @@
+.venv/
+.git/
+airflow/
+dags/
+data/
+mlruns/
+mlflow.db
+tests/
+__pycache__/
+*.pyc
+*.ipynb
+.env
